@@ -17,6 +17,20 @@ describe("dependency governance", () => {
     }
   });
 
+  test("pins Hono to the patched release in both the manifest and lockfile", () => {
+    const pkg = JSON.parse(read("package.json"));
+    const lock = read("pnpm-lock.yaml").replace(/\r\n/g, "\n");
+    expect(pkg.dependencies.hono).toBe("4.13.23");
+    expect(lock).toContain("specifier: 4.13.23\n        version: 4.13.23");
+    expect(lock).toContain("hono@4.13.23:");
+    expect(lock).toContain(
+      "resolution: {integrity: sha512-OS90dj7dcsftEEWCOef8jRbnHE5lbrOq0hNRqjSyPsOnaGZvvfof1KS05hQNb4kUOCfDq1mG3PmHoX37DMnHQg==}"
+    );
+    expect(lock).toContain("hono@4.13.23: {}");
+    expect(lock).not.toContain("hono@4.13.18");
+    expect(lock).not.toContain("hono@4.13.13");
+  });
+
   test("prevents Dependabot from separating Node types and Vitest companion packages", () => {
     const config = read(".github/dependabot.yml");
     expect(config).toContain('dependency-name: "@types/node"');
