@@ -17,6 +17,20 @@ describe("dependency governance", () => {
     }
   });
 
+  test("pins Hono to the patched release in both the manifest and lockfile", () => {
+    const pkg = JSON.parse(read("package.json"));
+    const lock = read("pnpm-lock.yaml").replace(/\r\n/g, "\n");
+    expect(pkg.dependencies.hono).toBe("4.13.23");
+    expect(lock).toContain("specifier: 4.13.23\n        version: 4.13.23");
+    expect(lock).toContain("hono@4.13.23:");
+    expect(lock).toContain(
+      "resolution: {integrity: sha512-OS90dj7dcsftEEWCOef8jRbnHE5lbrOq0hNRqjSyPsOnaGZvvfof1KS05hQNb4kUOCfDq1mG3PmHoX37DMnHQg==}"
+    );
+    expect(lock).toContain("hono@4.13.23: {}");
+    expect(lock).not.toContain("hono@4.13.18");
+    expect(lock).not.toContain("hono@4.13.13");
+  });
+
   test("prevents Dependabot from separating Node types and Vitest companion packages", () => {
     const config = read(".github/dependabot.yml");
     expect(config).toContain('dependency-name: "@types/node"');
@@ -61,9 +75,10 @@ describe("dependency governance", () => {
     expect(pkg.scripts.check).toContain("pnpm run security:preflight");
     const workspaceConfig = read("pnpm-workspace.yaml");
     expect(pkg.devDependencies.wrangler).toBe("4.148.0");
-    expect(pkg.overrides).toEqual({ sharp: "0.35.5", "source-map-js": "1.2.2", undici: "7.30.1" });
+    expect(pkg.overrides).toEqual({ sharp: "0.35.5", "source-map-js": "1.2.2", undici: "7.30.1", ws: "8.23.0" });
     expect(workspaceConfig).toMatch(/^overrides:\s*$[\s\S]*^\s+sharp:\s*0\.35\.5\s*$/m);
     expect(workspaceConfig).toMatch(/^overrides:\s*$[\s\S]*^\s+undici:\s*7\.30\.1\s*$/m);
+    expect(workspaceConfig).toMatch(/^overrides:\s*$[\s\S]*^\s+ws:\s*8\.23\.0\s*$/m);
     expect(workspaceConfig).toContain("saveExact: true");
     expect(workspaceConfig).toContain("lockfile: true");
     expect(workspaceConfig).toContain("ignoreScripts: true");
