@@ -165,7 +165,7 @@ settings:
 overrides:
   sharp: 0.35.5
   undici: 7.30.5
-  ws: 8.23.0
+  ws: 8.23.2
 
 importers:
 
@@ -1355,8 +1355,8 @@ packages:
     resolution: {integrity: sha512-r6lPcBGxZXlIcymEu7InxDMhdW0KDxpLgoFLcguasxCaJ/SOIZwINatK9KY/tf+ZrlywOKU0UDj3ATXUBfxJXA==}
     engines: {node: '>=8'}
 
-  ws@8.23.0:
-    resolution: {integrity: sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==}
+  ws@8.23.2:
+    resolution: {integrity: sha512-k8Zc7HsqpROHbKpQHKLrwhmxCjtQjinQaM0+9KTmMvwl+kKvLKS3DZWvJYcBVcc1bRX0lo9T0zgVwmmclQ9V7g==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -1984,7 +1984,7 @@ snapshots:
       sharp: 0.35.5(@types/node@24.19.1)
       undici: 7.30.5
       workerd: 1.20261006.1
-      ws: 8.23.0
+      ws: 8.23.2
       youch: 4.1.0-beta.10
     transitivePeerDependencies:
       - '@types/node'
@@ -2229,7 +2229,7 @@ snapshots:
       string-width: 4.2.3
       strip-ansi: 6.0.1
 
-  ws@8.23.0: {}
+  ws@8.23.2: {}
 
   y18n@4.0.3: {}
 
