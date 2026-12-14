@@ -25,6 +25,10 @@ for (const [groupName, group] of Object.entries({ dependencies: pkg.dependencies
   }
 }
 
+if (pkg.overrides?.ws !== "8.23.2") {
+  failures.push("package.json must override ws to 8.23.2");
+}
+
 if (pkg.engines?.node !== ">=24 <25") {
   failures.push(`engines.node must stay on Node 24 (>=24 <25), found ${pkg.engines?.node || "missing"}`);
 }
@@ -35,6 +39,9 @@ if (!fs.existsSync(workspaceConfigPath)) {
   const workspaceConfig = fs.readFileSync(workspaceConfigPath, "utf8");
   if (!/^overrides:\s*$/m.test(workspaceConfig) || !/^\s+sharp:\s*["']?0\.35\.5["']?\s*$/m.test(workspaceConfig)) {
     failures.push("pnpm-workspace.yaml must pin overrides.sharp to 0.35.5");
+  }
+  if (!/^\s+ws:\s*["']?8\.23\.2["']?\s*$/m.test(workspaceConfig)) {
+    failures.push("pnpm-workspace.yaml must pin overrides.ws to 8.23.2");
   }
   for (const setting of ["saveExact", "lockfile", "ignoreScripts", "engineStrict"]) {
     if (!new RegExp(`^${setting}:\\s*true\\s*$`, "m").test(workspaceConfig)) {
@@ -72,8 +79,11 @@ if (!fs.existsSync(lockPath)) {
   if (!/(?:^|\n)\s+sharp:\s*0\.35\.5\s*(?:\n|$)/m.test(lock)) {
     failures.push("pnpm-lock.yaml must record pnpm.overrides.sharp as 0.35.5");
   }
-  if (!/(?:^|\n)\s+undici:\s*7\.30\.1\s*(?:\n|$)/m.test(lock)) {
-    failures.push("pnpm-lock.yaml must record pnpm.overrides.undici as 7.30.1");
+  if (!/(?:^|\n)\s+undici:\s*7\.30\.5\s*(?:\n|$)/m.test(lock)) {
+    failures.push("pnpm-lock.yaml must record pnpm.overrides.undici as 7.30.5");
+  }
+  if (!/(?:^|\n)\s+ws:\s*8\.23\.2\s*(?:\n|$)/m.test(lock)) {
+    failures.push("pnpm-lock.yaml must record pnpm.overrides.ws as 8.23.2");
   }
 }
 
