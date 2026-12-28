@@ -12,6 +12,7 @@ SIGN TRAINERはNode.js 24 / pnpm 12を実行基準にします。正本は`packa
 - `@types/node`: Node 24系に固定
 - `vitest`と`@vitest/coverage-v8`: 同一バージョンを使用
 - 直接依存は意図しないmajor更新を避ける
+- セキュリティ修正版が必要な推移依存は`package.json`と`pnpm-workspace.yaml`のoverrideで同じpatchへ固定し、security preflightとガバナンステストでlockfileまで検証する
 - `pnpm-lock.yaml`をGit管理し、CI/Workers Buildsでは`pnpm install --frozen-lockfile --ignore-scripts`を使う
 
 現在の具体的な依存バージョンは`package.json`を正本とし、この文書へ重複して固定値を列挙しません。

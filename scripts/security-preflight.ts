@@ -28,12 +28,14 @@ const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"))
 const failures: string[] = [];
 const requiredWranglerVersion = "4.148.0";
 const requiredUndiciVersion = "7.30.1";
-const allowedViteVersions = new Set(["8.3.1", "8.3.3"]);
+const requiredSemverVersion = "7.8.6";
+const allowedViteVersions = new Set(["8.3.7"]);
 
 if (pkg.devDependencies?.wrangler !== requiredWranglerVersion) failures.push(`wrangler must be pinned exactly to ${requiredWranglerVersion}`);
 if (!/^4\.13\.\d+$/.test(pkg.dependencies?.hono || "")) failures.push("hono must stay on the exact 4.13.x patch line");
 if (pkg.dependencies?.zod !== "4.6.6") failures.push("zod must be pinned exactly to 4.6.6");
 if (pkg.overrides?.undici !== requiredUndiciVersion) failures.push(`package.json must override undici to ${requiredUndiciVersion}`);
+if (pkg.overrides?.semver !== requiredSemverVersion) failures.push(`package.json must override semver to ${requiredSemverVersion}`);
 if (pkg.dependencies?.qrcode !== "1.5.4") failures.push("qrcode must be pinned exactly to 1.5.4");
 if (pkg.devDependencies?.["@types/qrcode"] !== "1.5.6") failures.push("@types/qrcode must be pinned exactly to 1.5.6");
 if (pkg.devDependencies?.["@playwright/test"] !== "1.57.0") failures.push("@playwright/test must be pinned exactly to 1.57.0");
@@ -153,6 +155,9 @@ if (!fs.existsSync(pnpmLockPath)) {
   }
   if (!/(?:^|\n)\s+undici:\s*7\.30\.1\s*(?:\n|$)/m.test(lock)) {
     failures.push("pnpm-lock.yaml must record pnpm.overrides.undici as 7.30.1");
+  }
+  if (!/(?:^|\n)\s+semver:\s*7\.8\.6\s*(?:\n|$)/m.test(lock)) {
+    failures.push("pnpm-lock.yaml must record pnpm.overrides.semver as 7.8.6");
   }
 }
 
