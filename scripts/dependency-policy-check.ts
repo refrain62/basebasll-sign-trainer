@@ -25,8 +25,8 @@ for (const [groupName, group] of Object.entries({ dependencies: pkg.dependencies
   }
 }
 
-if (pkg.overrides?.ws !== "8.23.2") {
-  failures.push("package.json must override ws to 8.23.2");
+if (pkg.overrides?.ws !== "8.23.4") {
+  failures.push("package.json must override ws to 8.23.4");
 }
 
 if (pkg.engines?.node !== ">=24 <25") {
@@ -40,8 +40,8 @@ if (!fs.existsSync(workspaceConfigPath)) {
   if (!/^overrides:\s*$/m.test(workspaceConfig) || !/^\s+sharp:\s*["']?0\.35\.5["']?\s*$/m.test(workspaceConfig)) {
     failures.push("pnpm-workspace.yaml must pin overrides.sharp to 0.35.5");
   }
-  if (!/^\s+ws:\s*["']?8\.23\.2["']?\s*$/m.test(workspaceConfig)) {
-    failures.push("pnpm-workspace.yaml must pin overrides.ws to 8.23.2");
+  if (!/^\s+ws:\s*["']?8\.23\.4["']?\s*$/m.test(workspaceConfig)) {
+    failures.push("pnpm-workspace.yaml must pin overrides.ws to 8.23.4");
   }
   if (!/^\s+semver:\s*["']?7\.8\.6["']?\s*$/m.test(workspaceConfig)) {
     failures.push("pnpm-workspace.yaml must pin overrides.semver to 7.8.6");
@@ -85,8 +85,8 @@ if (!fs.existsSync(lockPath)) {
   if (!/(?:^|\n)\s+undici:\s*7\.30\.5\s*(?:\n|$)/m.test(lock)) {
     failures.push("pnpm-lock.yaml must record pnpm.overrides.undici as 7.30.5");
   }
-  if (!/(?:^|\n)\s+ws:\s*8\.23\.2\s*(?:\n|$)/m.test(lock)) {
-    failures.push("pnpm-lock.yaml must record pnpm.overrides.ws as 8.23.2");
+  if (!/(?:^|\n)\s+ws:\s*8\.23\.4\s*(?:\n|$)/m.test(lock)) {
+    failures.push("pnpm-lock.yaml must record pnpm.overrides.ws as 8.23.4");
   }
   if (!/(?:^|\n)\s+semver:\s*7\.8\.6\s*(?:\n|$)/m.test(lock)) {
     failures.push("pnpm-lock.yaml must record pnpm.overrides.semver as 7.8.6");

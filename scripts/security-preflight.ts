@@ -28,7 +28,7 @@ const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"))
 const failures: string[] = [];
 const requiredWranglerVersion = "4.148.0";
 const requiredUndiciVersion = "7.30.5";
-const requiredWsVersion = "8.23.2";
+const requiredWsVersion = "8.23.4";
 const requiredSemverVersion = "7.8.6";
 const allowedViteVersions = new Set(["8.3.7"]);
 
@@ -63,7 +63,7 @@ if (!fs.existsSync(workspaceConfigPath)) {
     failures.push("pnpm-workspace.yaml must pin overrides.sharp exactly to 0.35.5");
   }
   if (!/^\s+undici:\s*["']?7\.30\.5["']?\s*$/m.test(workspaceConfig)) failures.push("pnpm-workspace.yaml must pin overrides.undici exactly to 7.30.5");
-  if (!/^\s+ws:\s*["']?8\.23\.2["']?\s*$/m.test(workspaceConfig)) failures.push("pnpm-workspace.yaml must pin overrides.ws exactly to 8.23.2");
+  if (!/^\s+ws:\s*["']?8\.23\.4["']?\s*$/m.test(workspaceConfig)) failures.push("pnpm-workspace.yaml must pin overrides.ws exactly to 8.23.4");
   if (!/^\s+semver:\s*["']?7\.8\.6["']?\s*$/m.test(workspaceConfig)) failures.push("pnpm-workspace.yaml must pin overrides.semver exactly to 7.8.6");
   for (const setting of ["saveExact", "lockfile", "ignoreScripts", "engineStrict"]) {
     if (!new RegExp(`^${setting}:\\s*true\\s*$`, "m").test(workspaceConfig)) {
@@ -160,8 +160,8 @@ if (!fs.existsSync(pnpmLockPath)) {
   if (!/(?:^|\n)\s+undici:\s*7\.30\.5\s*(?:\n|$)/m.test(lock)) {
     failures.push("pnpm-lock.yaml must record pnpm.overrides.undici as 7.30.5");
   }
-  if (!/(?:^|\n)\s+ws:\s*8\.23\.2\s*(?:\n|$)/m.test(lock)) {
-    failures.push("pnpm-lock.yaml must record pnpm.overrides.ws as 8.23.2");
+  if (!/(?:^|\n)\s+ws:\s*8\.23\.4\s*(?:\n|$)/m.test(lock)) {
+    failures.push("pnpm-lock.yaml must record pnpm.overrides.ws as 8.23.4");
   }
   if (!/(?:^|\n)\s+semver:\s*7\.8\.6\s*(?:\n|$)/m.test(lock)) {
     failures.push("pnpm-lock.yaml must record pnpm.overrides.semver as 7.8.6");
