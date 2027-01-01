@@ -86,7 +86,7 @@ CF_ACCESS_POLICY_AUD=<Access Application AUD tag>
 
 - Authentication rate-limit increments use one atomic D1 statement, so concurrent attempts cannot overwrite each other's count and bypass the configured limit.
 - Administrator invitation and ownership-transfer operations fail with a temporary error when entitlement lookup fails; a billing or database failure cannot grant administrator capacity.
-- `zod` is pinned to `4.6.6`, and Wrangler's transitive `undici` dependency is overridden to `7.30.1` to address known high-severity advisories.
+- `zod` is pinned to `4.6.6`, and Wrangler's transitive `undici` / `ws` dependencies are overridden to `7.30.5` / `8.23.4` to address known high-severity advisories.
 
 ## Build 77: concurrent-limit and request-body hardening
 
@@ -94,6 +94,10 @@ CF_ACCESS_POLICY_AUD=<Access Application AUD tag>
 - Account team creation applies the owned-team limit inside the same D1 provisioning batch as the owner membership.
 - JSON request bodies are read in bounded chunks and cancelled as soon as the 64KiB limit is exceeded, including when `Content-Length` is absent.
 
-## Build 78: team-status authorization
+## Build 78: team-status authorization and development dependency hardening
 
 - Team-admin authorization requires the team to be active and not soft-deleted for account sessions, legacy-password sessions, and owner-only operations. Existing account cookies no longer authorize mutations after SYSTEM suspension or withdrawal.
+
+- Vite is pinned to `8.3.7` to address `GHSA-p4f5-76q4-ffq7`, which affects network-exposed development servers.
+- The transitive `semver` dependency is overridden to `7.8.6` to address the range-parsing denial of service in `GHSA-rfgr-cjwv-66j6`.
+- The Node 24 / pnpm 12 lockfile was regenerated in a trusted GitHub Actions environment and is enforced by dependency-policy and security-preflight checks.
