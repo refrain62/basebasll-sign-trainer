@@ -93,3 +93,9 @@ CF_ACCESS_POLICY_AUD=<Access Application AUD tag>
 - Group, sign and video creation rechecks the current plan limit inside the D1 `INSERT` statement, so concurrent requests cannot exceed Free / Plus content limits after a preflight count.
 - Account team creation applies the owned-team limit inside the same D1 provisioning batch as the owner membership.
 - JSON request bodies are read in bounded chunks and cancelled as soon as the 64KiB limit is exceeded, including when `Content-Length` is absent.
+
+## Build 78: development dependency hardening
+
+- Vite is pinned to `8.3.7` to address `GHSA-p4f5-76q4-ffq7`, which affects network-exposed development servers.
+- The transitive `semver` dependency is overridden to `7.8.6` to address the range-parsing denial of service in `GHSA-rfgr-cjwv-66j6`.
+- The Node 24 / pnpm 12 lockfile was regenerated in a trusted GitHub Actions environment and is enforced by dependency-policy and security-preflight checks.

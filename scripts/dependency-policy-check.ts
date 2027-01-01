@@ -43,6 +43,9 @@ if (!fs.existsSync(workspaceConfigPath)) {
   if (!/^\s+ws:\s*["']?8\.23\.2["']?\s*$/m.test(workspaceConfig)) {
     failures.push("pnpm-workspace.yaml must pin overrides.ws to 8.23.2");
   }
+  if (!/^\s+semver:\s*["']?7\.8\.6["']?\s*$/m.test(workspaceConfig)) {
+    failures.push("pnpm-workspace.yaml must pin overrides.semver to 7.8.6");
+  }
   for (const setting of ["saveExact", "lockfile", "ignoreScripts", "engineStrict"]) {
     if (!new RegExp(`^${setting}:\\s*true\\s*$`, "m").test(workspaceConfig)) {
       failures.push(`pnpm-workspace.yaml must set ${setting}: true`);
@@ -84,6 +87,9 @@ if (!fs.existsSync(lockPath)) {
   }
   if (!/(?:^|\n)\s+ws:\s*8\.23\.2\s*(?:\n|$)/m.test(lock)) {
     failures.push("pnpm-lock.yaml must record pnpm.overrides.ws as 8.23.2");
+  }
+  if (!/(?:^|\n)\s+semver:\s*7\.8\.6\s*(?:\n|$)/m.test(lock)) {
+    failures.push("pnpm-lock.yaml must record pnpm.overrides.semver as 7.8.6");
   }
 }
 

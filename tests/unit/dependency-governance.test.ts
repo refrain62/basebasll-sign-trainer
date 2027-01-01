@@ -77,8 +77,9 @@ describe("dependency governance", () => {
     expect(pkg.scripts.check).toContain("pnpm run security:preflight");
     const workspaceConfig = read("pnpm-workspace.yaml");
     expect(pkg.devDependencies.wrangler).toBe("4.148.0");
-    expect(pkg.overrides).toEqual({ sharp: "0.35.5", "source-map-js": "1.2.2", undici: "7.30.5", ws: "8.23.2" });
+    expect(pkg.overrides).toEqual({ sharp: "0.35.5", "source-map-js": "1.2.2", semver: "7.8.6", undici: "7.30.5", ws: "8.23.2" });
     expect(workspaceConfig).toMatch(/^overrides:\s*$[\s\S]*^\s+sharp:\s*0\.35\.5\s*$/m);
+    expect(workspaceConfig).toMatch(/^overrides:\s*$[\s\S]*^\s+semver:\s*7\.8\.6\s*$/m);
     expect(workspaceConfig).toMatch(/^overrides:\s*$[\s\S]*^\s+undici:\s*7\.30\.5\s*$/m);
     expect(workspaceConfig).toMatch(/^overrides:\s*$[\s\S]*^\s+ws:\s*8\.23\.2\s*$/m);
     expect(workspaceConfig).toContain("saveExact: true");
@@ -88,10 +89,12 @@ describe("dependency governance", () => {
     expect(preflight).toContain('const requiredWranglerVersion = "4.148.0";');
     expect(preflight).toContain('const requiredUndiciVersion = "7.30.5";');
     expect(preflight).toContain('const requiredWsVersion = "8.23.2";');
+    expect(preflight).toContain('const requiredSemverVersion = "7.8.6";');
     expect(preflight).toContain("pnpm-workspace.yaml must pin overrides.sharp exactly to 0.35.5");
     expect(preflight).toContain("pnpm-workspace.yaml must pin overrides.undici exactly to 7.30.5");
     expect(preflight).toContain("pnpm-workspace.yaml must pin overrides.ws exactly to 8.23.2");
     expect(policy).toContain("package.json must override ws to 8.23.2");
+    expect(policy).toContain("pnpm-workspace.yaml must pin overrides.semver to 7.8.6");
     expect(policy).toContain("pnpm-workspace.yaml must pin overrides.ws to 8.23.2");
     expect(lock).toContain("undici@7.30.5:");
     expect(lock).not.toContain("undici@7.30.1");
@@ -100,13 +103,16 @@ describe("dependency governance", () => {
     expect(lock).toContain("sha512-k8Zc7HsqpROHbKpQHKLrwhmxCjtQjinQaM0+9KTmMvwl+kKvLKS3DZWvJYcBVcc1bRX0lo9T0zgVwmmclQ9V7g==");
     expect(lock).not.toContain("ws@8.23.0");
     expect(lock).not.toContain("ws: 8.23.0");
+    expect(lock).toContain("semver@7.8.6:");
+    expect(lock).toContain("semver: 7.8.6");
   });
 
   test("allows only reviewed Vite patches and keeps the third-party notice accurate", () => {
     const preflight = read("scripts/security-preflight.ts");
     const notices = read("THIRD_PARTY_NOTICES.md");
-    expect(preflight).toContain('new Set(["8.3.1", "8.3.3"])');
+    expect(preflight).toContain('new Set(["8.3.7"])');
     expect(preflight).toContain("vite must be pinned exactly to one of:");
+    expect(preflight).toContain('const requiredSemverVersion = "7.8.6";');
     expect(notices).toContain("Backend HTTP routing uses Hono 4.13.x.");
     expect(notices).toContain("Browser TypeScript bundling uses Vite 8.3.x.");
   });
