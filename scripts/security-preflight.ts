@@ -27,7 +27,8 @@ const root = process.cwd();
 const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8")) as PackageJson;
 const failures: string[] = [];
 const requiredWranglerVersion = "4.148.0";
-const requiredUndiciVersion = "7.30.1";
+const requiredUndiciVersion = "7.30.5";
+const requiredWsVersion = "8.23.4";
 const requiredSemverVersion = "7.8.6";
 const allowedViteVersions = new Set(["8.3.7"]);
 
@@ -35,6 +36,7 @@ if (pkg.devDependencies?.wrangler !== requiredWranglerVersion) failures.push(`wr
 if (!/^4\.13\.\d+$/.test(pkg.dependencies?.hono || "")) failures.push("hono must stay on the exact 4.13.x patch line");
 if (pkg.dependencies?.zod !== "4.6.6") failures.push("zod must be pinned exactly to 4.6.6");
 if (pkg.overrides?.undici !== requiredUndiciVersion) failures.push(`package.json must override undici to ${requiredUndiciVersion}`);
+if (pkg.overrides?.ws !== requiredWsVersion) failures.push(`package.json must override ws to ${requiredWsVersion}`);
 if (pkg.overrides?.semver !== requiredSemverVersion) failures.push(`package.json must override semver to ${requiredSemverVersion}`);
 if (pkg.dependencies?.qrcode !== "1.5.4") failures.push("qrcode must be pinned exactly to 1.5.4");
 if (pkg.devDependencies?.["@types/qrcode"] !== "1.5.6") failures.push("@types/qrcode must be pinned exactly to 1.5.6");
@@ -60,7 +62,9 @@ if (!fs.existsSync(workspaceConfigPath)) {
   if (!/^overrides:\s*$/m.test(workspaceConfig) || !/^\s+sharp:\s*["']?0\.35\.5["']?\s*$/m.test(workspaceConfig)) {
     failures.push("pnpm-workspace.yaml must pin overrides.sharp exactly to 0.35.5");
   }
-  if (!/^\s+undici:\s*["']?7\.30\.1["']?\s*$/m.test(workspaceConfig)) failures.push("pnpm-workspace.yaml must pin overrides.undici exactly to 7.30.1");
+  if (!/^\s+undici:\s*["']?7\.30\.5["']?\s*$/m.test(workspaceConfig)) failures.push("pnpm-workspace.yaml must pin overrides.undici exactly to 7.30.5");
+  if (!/^\s+ws:\s*["']?8\.23\.4["']?\s*$/m.test(workspaceConfig)) failures.push("pnpm-workspace.yaml must pin overrides.ws exactly to 8.23.4");
+  if (!/^\s+semver:\s*["']?7\.8\.6["']?\s*$/m.test(workspaceConfig)) failures.push("pnpm-workspace.yaml must pin overrides.semver exactly to 7.8.6");
   for (const setting of ["saveExact", "lockfile", "ignoreScripts", "engineStrict"]) {
     if (!new RegExp(`^${setting}:\\s*true\\s*$`, "m").test(workspaceConfig)) {
       failures.push(`pnpm-workspace.yaml must set ${setting}: true`);
@@ -153,8 +157,11 @@ if (!fs.existsSync(pnpmLockPath)) {
   if (!/(?:^|\n)\s+sharp:\s*0\.35\.5\s*(?:\n|$)/m.test(lock)) {
     failures.push("pnpm-lock.yaml must record pnpm.overrides.sharp as 0.35.5");
   }
-  if (!/(?:^|\n)\s+undici:\s*7\.30\.1\s*(?:\n|$)/m.test(lock)) {
-    failures.push("pnpm-lock.yaml must record pnpm.overrides.undici as 7.30.1");
+  if (!/(?:^|\n)\s+undici:\s*7\.30\.5\s*(?:\n|$)/m.test(lock)) {
+    failures.push("pnpm-lock.yaml must record pnpm.overrides.undici as 7.30.5");
+  }
+  if (!/(?:^|\n)\s+ws:\s*8\.23\.4\s*(?:\n|$)/m.test(lock)) {
+    failures.push("pnpm-lock.yaml must record pnpm.overrides.ws as 8.23.4");
   }
   if (!/(?:^|\n)\s+semver:\s*7\.8\.6\s*(?:\n|$)/m.test(lock)) {
     failures.push("pnpm-lock.yaml must record pnpm.overrides.semver as 7.8.6");
