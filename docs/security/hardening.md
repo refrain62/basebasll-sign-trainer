@@ -94,7 +94,9 @@ CF_ACCESS_POLICY_AUD=<Access Application AUD tag>
 - Account team creation applies the owned-team limit inside the same D1 provisioning batch as the owner membership.
 - JSON request bodies are read in bounded chunks and cancelled as soon as the 64KiB limit is exceeded, including when `Content-Length` is absent.
 
-## Build 78: development dependency hardening
+## Build 78: team-status authorization and development dependency hardening
+
+- Team-admin authorization requires the team to be active and not soft-deleted for account sessions, legacy-password sessions, and owner-only operations. Existing account cookies no longer authorize mutations after SYSTEM suspension or withdrawal.
 
 - Vite is pinned to `8.3.7` to address `GHSA-p4f5-76q4-ffq7`, which affects network-exposed development servers.
 - The transitive `semver` dependency is overridden to `7.8.6` to address the range-parsing denial of service in `GHSA-rfgr-cjwv-66j6`.
